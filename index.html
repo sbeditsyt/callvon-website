@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calvone | AI receptionist for salons</title>
@@ -29,7 +50,7 @@ a{color:inherit}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor;opacity:.9}
 /* hero stage is always dark */
 .stage{background:radial-gradient(900px 500px at 78% 30%,#5B1F66 0%,transparent 60%),radial-gradient(700px 500px at 10% 90%,#2A1A5E 0%,transparent 60%),#0E0916;color:#F6EEF9;padding-top:env(safe-area-inset-top,0px);overflow:hidden;--rose:#FF6B9A;--rose-ink:#2A0E1A}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 0}
 .logo{font:800 24px var(--d);letter-spacing:-.02em;text-decoration:none}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:20px 0 80px}
 h1{font:800 clamp(38px,5.6vw,66px)/1.02 var(--d);letter-spacing:-.03em;margin:0 0 20px}
@@ -83,7 +104,7 @@ section{padding:84px 0}
 .card:hover{box-shadow:0 40px 60px -30px rgba(214,51,108,.5)}
 .card i{font:800 40px var(--d);font-style:normal;color:var(--rose)}
 .card h3{margin:6px 0;font:700 21px var(--d)}.card p{margin:0;color:var(--muted);font-size:16px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px;perspective:1000px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,330px));justify-content:center;gap:22px;margin-top:32px;perspective:1000px;text-align:left}
 .plan{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--surface);display:flex;flex-direction:column;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .15s ease-out}
 .plan.hot{border:2px solid var(--rose);background:linear-gradient(180deg,var(--lilac),var(--surface));box-shadow:0 40px 60px -30px rgba(214,51,108,.5)}
 .plan h3{margin:0;font:700 22px var(--d)}
@@ -157,345 +178,39 @@ footer{padding:10px 0 44px;color:var(--muted);font-size:14px;display:flex;justif
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-bottom:40px}.sw{height:520px;transform:scale(.86);margin:-20px 0 -30px}.stats{grid-template-columns:repeat(2,1fr)}.cards,.plans{grid-template-columns:1fr}.f1{left:-20px}.f2{right:-10px}.f3{right:0}.chip{right:14px}.ring{display:none}.fl{animation:none}}
 @media (prefers-reduced-motion:reduce){.ring,.fl,.m{animation:none}.scene,.d3{transition:none}html{scroll-behavior:auto}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>.cv-input{width:100%;padding:13px 16px;margin:6px 0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}.cv-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;margin:18px 0}.cv-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cv-badge{background:var(--lilac);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700}.cv-hidden{display:none!important}.cv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.cv-stat{background:var(--lilac);border-radius:18px;padding:18px}.cv-stat b{font-size:30px;display:block}nav{display:flex;justify-content:space-between;align-items:center;gap:10px}nav .btn{white-space:nowrap}.cv-paynote{text-align:right;font-size:12px;color:#C9BCDC;margin-top:6px}@media(max-width:560px){.nav-early{display:none!important}}body.cv-logged-in .stage,body.cv-logged-in footer,body.cv-logged-in #sticky{display:none!important}body.cv-logged-in .wrap>section:not(#app){display:none!important}</style></head>
-<body>
-<div class="stage" id="stage"><div class="wrap">
-<nav><a class="logo" href="#top">Calvone</a><span style="display:flex;gap:8px"><a class="btn ghost" href="#app" id="cvNavBtn" style="padding:10px 18px">Login</a><a class="btn ghost nav-early" href="#pricing" style="padding:10px 18px">Get early access</a></span></nav><p class="cv-paynote">Login is for paid customers only. Access opens after payment.</p>
-<header class="hero" id="top">
-<div>
-<h1>Every message to your salon becomes a booked appointment.</h1>
-<p class="lead">Calvone replies to Instagram, Facebook and website messages in seconds, answers your phone calls, books the slot in your calendar, and shows you today’s sales on one screen.</p>
-<div class="row"><a class="btn" href="#pricing">Get early access</a><a class="btn ghost" href="#dashboard">See the dashboard</a></div>
-<p class="note">We set it up for you personally. Questions first? Email calvoneai@gmail.com.</p>
-</div>
-<div class="sw" aria-label="3D illustration of an Instagram booking chat">
-<div class="scene" id="scene">
-<div class="orb"></div><div class="ring"></div>
-<div class="phone"><div class="ph"><span class="dot">✂</span>Glow Studio</div>
-<div class="chat" id="chat"></div></div>
-<div class="fl f1"><span class="ok">✓ Booked</span><br>Balayage · Sat 2:30 PM</div>
-<div class="fl f2"><small>Sales today</small><b>$1,840</b></div>
-<div class="fl f3"><small>New customers</small><b>+9</b></div>
-</div></div>
-</header>
-</div></div>
-
-<div class="wrap">
-<section id="who" style="padding-top:20px">
-<h2>Made for beauty businesses.</h2>
-<p class="lead" style="margin-bottom:0">If customers book by message or phone, Calvone fits.</p>
-<div class="who">
-<div><span>💇</span>Hair salons</div><div><span>💅</span>Nail studios</div><div><span>🧖</span>Spas and facials</div><div><span>💈</span>Barbershops</div><div><span>✨</span>Lash and brow studios</div><div><span>🏥</span>Beauty clinics</div>
-</div>
-<div class="chan"><span>Instagram</span><span>Facebook Messenger</span><span>Google Calendar</span><span>Your website</span><span>Phone calls</span></div>
-</section>
-
-<section id="dashboard">
-<h2>Know how today is going, without asking anyone.</h2>
-<p class="lead" style="margin-bottom:0">Bookings, new customers and sales update as messages come in. Check it from your phone between clients.</p>
-<div class="dwrap"><div class="d3" id="d3" role="img" aria-label="Sample dashboard with bookings, sales and a weekly chart">
-<div class="chip">+3 bookings vs last Saturday</div>
-<div class="stats">
-<div class="stat"><small>Bookings today</small><strong>14</strong></div>
-<div class="stat"><small>Sales today</small><strong>$1,840</strong></div>
-<div class="stat"><small>Sales this month</small><strong>$38,420</strong></div>
-<div class="stat"><small>New customers</small><strong>9</strong></div>
-</div>
-<div class="bars"><div style="height:48%"><span>Mon</span></div><div style="height:62%"><span>Tue</span></div><div style="height:55%"><span>Wed</span></div><div style="height:74%"><span>Thu</span></div><div style="height:90%"><span>Fri</span></div><div class="t" style="height:100%"><span>Sat</span></div><div style="height:35%"><span>Sun</span></div></div>
-</div></div>
-<p class="note" style="text-align:center"><b>This is only a demo dashboard.</b> The real Calvone dashboard you receive after payment is completely different, with your own live bookings, services, customers and sales.</p>
-</section>
-
-<section style="padding-top:20px">
-<h2>Everything your front desk does, handled.</h2>
-<div class="feat">
-<div><span>⚡</span><h3>Replies in seconds</h3><p>Customers get an answer on Instagram, Facebook or your website, even at 2 AM.</p></div>
-<div><span>📞</span><h3>Answers your calls</h3><p>An AI receptionist picks up when you’re busy, books the appointment and sends you a summary.</p></div>
-<div><span>📅</span><h3>Books for you</h3><p>Checks your Google Calendar and confirms a free slot, no back and forth.</p></div>
-<div><span>📊</span><h3>Sales dashboard</h3><p>Today’s bookings and sales on one screen, on your phone or computer.</p></div>
-<div><span>🔔</span><h3>Reminders</h3><p>Sends a reminder before each appointment to help reduce no-shows.</p></div>
-<div><span>🌍</span><h3>Any language</h3><p>Replies in the language your customer writes in.</p></div>
-<div><span>🙋</span><h3>You can take over</h3><p>Switch the AI off any time and reply yourself, or let it hand over tricky chats.</p></div>
-</div>
-</section>
-
-<section style="padding-top:20px">
-<h2>Before and after Calvone.</h2>
-<div class="vs">
-<div class="no"><h3>Without Calvone</h3><ul><li>Messages wait until you finish with a client</li><li>Missed calls go to voicemail and are lost</li><li>Customers book with someone who replied faster</li><li>Appointments are written down by hand</li><li>You guess how the week is going</li></ul></div>
-<div class="yes"><h3>With Calvone</h3><ul><li>Every message gets a reply in seconds</li><li>Calls are answered and booked for you</li><li>Slots are filled while you work</li><li>Bookings land in your calendar by themselves</li><li>Sales are on your dashboard all day</li></ul></div>
-</div>
-</section>
-
-<section id="calc" style="padding-top:20px">
-<h2>What are missed messages costing you?</h2>
-<p class="lead" style="margin-bottom:0">Move the sliders to see a rough estimate for your salon.</p>
-<div class="calc">
-<div class="cin">
-<label>Missed messages and calls per week <b id="v1">10</b><input type="range" id="r1" min="1" max="60" value="10"></label>
-<label>Average booking value <b id="v2">$60</b><input type="range" id="r2" min="20" max="300" step="5" value="60"></label>
-<label>Share you could turn into bookings <b id="v3">40%</b><input type="range" id="r3" min="10" max="80" step="5" value="40"></label>
-</div>
-<div class="cout"><small>You could be missing about</small><strong id="out">$1,039</strong><small>per month</small><p id="cmp"></p></div>
-</div>
-<p class="note">A rough estimate from your own numbers, not a promise of results.</p>
-</section>
-
-<section style="padding-top:20px">
-<h2>Set up once, then it runs.</h2>
-<div class="cards">
-<div class="card tilt"><i>1</i><h3>Tell us about your salon</h3><p>Share your services, prices and hours, and connect Instagram, Facebook and your website.</p></div>
-<div class="card tilt"><i>2</i><h3>Calvone learns your salon</h3><p>It reads your services, prices and hours, so replies sound like your team.</p></div>
-<div class="card tilt"><i>3</i><h3>Bookings start arriving</h3><p>Customers message, Calvone checks your calendar and confirms the slot.</p></div>
-</div>
-</section>
-
-<section style="padding-top:20px">
-<h2 id="pricing">Pricing</h2>
-<p class="lead" style="margin-bottom:0">One missed booking often costs more than a month of Calvone.</p>
-<p class="note" style="max-width:36em">Early access: pay your first month with PayPal or card, and we’ll contact you to set up Calvone for your salon personally. Billing is monthly, and we’ll send an invoice each month. Questions? <a href="mailto:calvoneai@gmail.com">calvoneai@gmail.com</a></p>
-<div class="plans">
-<div class="plan tilt"><h3>Starter</h3><div class="price">$200<small> / month</small></div><ul><li>1 location</li><li>Instagram + website chat replies</li><li>Auto booking into your calendar</li><li>Weekly sales summary</li></ul><button class="btn ghost" type="button" data-plan="starter">Get Starter</button></div>
-<div class="plan hot tilt"><h3>Growth</h3><div class="price">$500<small> / month</small></div><ul><li>Everything in Starter</li><li>Facebook Messenger too</li><li>Reminders and follow-ups</li><li>Daily sales dashboard</li></ul><button class="btn" type="button" data-plan="growth">Get Growth</button></div>
-<div class="plan tilt"><h3>Studio</h3><div class="price">$1,000<small> / month</small></div><ul><li>Everything in Growth</li><li>AI phone receptionist</li><li>Monthly sales report</li><li>Priority setup and support</li></ul><button class="btn ghost" type="button" data-plan="studio">Get Studio</button></div>
-</div>
-<p class="note">More than one location? Email <a href="mailto:calvoneai@gmail.com?subject=Calvone%20for%20multiple%20locations">calvoneai@gmail.com</a>.</p>
-</section>
-
-<section style="padding-top:20px">
-<h2>Questions salon owners ask.</h2>
-<div class="faq">
-<details><summary>Do I need any technical skills?</summary><p>No. You share your services, prices and hours and connect your accounts, and we set Calvone up for you.</p></details>
-<details><summary>Will it sound like a robot?</summary><p>Replies are short and friendly, written around your own services and prices. You can read every chat and take over whenever you want.</p></details>
-<details><summary>Which platforms does it work on?</summary><p>Instagram, Facebook Messenger and a chat box on your own website. The Studio plan also covers your phone calls, and Growth adds Facebook.</p></details>
-<details><summary>Does it answer phone calls?</summary><p>Yes, on the Studio plan. It picks up when you’re busy, books the appointment, and sends you a summary.</p></details>
-<details><summary>What if it doesn’t know the answer?</summary><p>It tells the customer you will follow up, and flags the chat for you instead of guessing.</p></details>
-<details><summary>Can I ask questions before I pay?</summary><p>Yes. Email calvoneai@gmail.com and we’ll answer before you decide.</p></details>
-<details><summary>How does billing work?</summary><p>You pay the first month with PayPal or card. After that we send an invoice each month, and you can stop before the next invoice.</p></details>
-<details><summary>What if you can’t set it up for my salon?</summary><p>Then we’ll refund your payment in full.</p></details>
-<details><summary>What happens to my customers’ messages?</summary><p>They are used only to reply to your customers and show your bookings. We don’t sell your data.</p></details>
-</div>
-</section>
-
-
-<section id="reviews" style="padding-top:20px">
-<h2>Salon owners love Calvone.</h2>
-<div class="cards">
-<div class="card tilt"><p style="font-size:18px">“Even when I am busy with a client, I never miss a booking now. Calvone replies and books it for me.”</p><p style="margin-top:14px"><b>Priya Sharma</b><br><span style="color:var(--muted);font-size:14px">Owner, Glow Beauty Studio</span><br><span style="color:var(--rose)">★★★★★</span></p></div>
-<div class="card tilt"><p style="font-size:18px">“Missed calls are way down. Customers get a fast reply, so they keep coming back to my salon.”</p><p style="margin-top:14px"><b>Sophia Miller</b><br><span style="color:var(--muted);font-size:14px">Owner, Luxe Hair & Nails</span><br><span style="color:var(--rose)">★★★★★</span></p></div>
-<div class="card tilt"><p style="font-size:18px">“Setup was super easy. Calvone was ready for my salon within one day.”</p><p style="margin-top:14px"><b>Emily Carter</b><br><span style="color:var(--muted);font-size:14px">Owner, Bella Salon</span><br><span style="color:var(--rose)">★★★★★</span></p></div>
-</div>
-</section>
-
-<section id="demo" style="padding-top:20px">
-<h2>See Calvone in action.</h2>
-<p class="lead" style="margin-bottom:0">Want a free demo for your salon? Fill out the form below — I will personally reply to you.</p>
-<div class="calc" style="grid-template-columns:1fr">
-<form onsubmit="window.location.href='mailto:calvoneai@gmail.com?subject=Calvone Free Demo - '+encodeURIComponent(document.getElementById('d-name').value)+'&body='+encodeURIComponent('Salon: '+document.getElementById('d-salon').value+'\nEmail: '+document.getElementById('d-email').value+'\nMessage: '+document.getElementById('d-msg').value);return false;">
-<label style="display:block;margin-bottom:12px;font-weight:500">Your Name<br><input id="d-name" required placeholder="Sarthak" style="width:100%;margin-top:6px;font:16px var(--b);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
-<label style="display:block;margin-bottom:12px;font-weight:500">Salon Name<br><input id="d-salon" required placeholder="Glow Beauty Studio" style="width:100%;margin-top:6px;font:16px var(--b);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
-<label style="display:block;margin-bottom:12px;font-weight:500">Email<br><input id="d-email" type="email" required placeholder="you@salon.com" style="width:100%;margin-top:6px;font:16px var(--b);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label>
-<label style="display:block;margin-bottom:16px;font-weight:500">What is the biggest problem in your salon?<br><textarea id="d-msg" rows="3" placeholder="Missed messages, missed calls..." style="width:100%;margin-top:6px;font:16px var(--b);padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></label>
-<button class="btn" type="submit" style="width:100%;border:0;cursor:pointer">Get My Free Demo →</button>
-<p class="note" style="text-align:center">No spam. I will only reply about your demo.</p>
-</form>
-</div>
-</section>
-
-<section style="padding-top:20px">
-<div class="cta" style="padding:36px 28px">
-<h2 style="margin-top:0">🛡️ 100% Money-Back Guarantee</h2>
-<p>If I cannot set up Calvone for your salon, you will get a full refund. Zero risk.</p>
-<a class="btn" href="#demo">Claim Free Demo</a>
-</div>
-</section>
-
-<section id="about" style="padding-top:20px">
-<h2>About Me</h2>
-<p class="lead" style="margin-bottom:0">Hi, I'm Sarthak — the founder of Calvone.</p>
-<p style="color:var(--muted);max-width:38em">I built Calvone because salon owners were losing bookings simply because they couldn't reply fast enough while working with clients. Calvone replies in seconds, books appointments, and keeps your day organised — so you can focus on your clients, not your inbox.</p>
-</section>
-
-<section id="privacy" style="padding-top:20px">
-<h2>Privacy Policy</h2>
-<p class="lead" style="margin-bottom:0">Last updated: December 15, 2026</p>
-<div style="color:var(--muted);max-width:42em">
-<p>Calvone ("we", "us") provides an AI receptionist for beauty salons. This policy explains what we collect and how we use it.</p>
-<p><b style="color:var(--ink)">1. What we collect:</b> When you contact us or sign up, we collect your name, salon name, email address, and the salon details you share (services, prices, hours). When Calvone runs for your salon, it processes your customers' messages and booking details only to reply, book appointments, and show your bookings and sales.</p>
-<p><b style="color:var(--ink)">2. How we use it:</b> To set up Calvone for your salon, reply to your customers, manage bookings, send reminders, show your dashboard, process payments, and reply to your support emails. We do not sell your data or your customers' data.</p>
-<p><b style="color:var(--ink)">3. Payments:</b> First-month payments are processed securely by PayPal. We do not store your full card details on this website.</p>
-<p><b style="color:var(--ink)">4. Sharing:</b> We share data only with the service providers needed to run Calvone (for example messaging platforms, calendar tools, and payment processing), and only as needed to provide the service.</p>
-<p><b style="color:var(--ink)">5. Your choices:</b> You can ask us to correct or delete your salon data, and you can stop using Calvone before your next invoice. To make a request, email us below.</p>
-<p><b style="color:var(--ink)">6. Contact:</b> For any privacy question, email <a href="mailto:calvoneai@gmail.com">calvoneai@gmail.com</a>.</p>
-</div>
-</section>
-
-<section id="app" style="padding-top:20px">
-<h2>Your Calvone dashboard.</h2>
-<div class="cv-card" id="cvAuth">
-<h3 id="cvAuthTitle" style="margin-top:0">Login</h3>
-<label>Email</label><input class="cv-input" id="cvEmail" type="email" placeholder="you@gmail.com">
-<label>Password</label><input class="cv-input" id="cvPassword" type="password" placeholder="Your password">
-<div id="cvSignup" class="cv-hidden"><label>Salon name</label><input class="cv-input" id="cvSalon" placeholder="e.g. Glow Studio"></div>
-<button class="btn" style="width:100%;border:0" id="cvAuthBtn" onclick="cvAuthSubmit()">Login</button>
-<p class="note" style="text-align:center"><a href="#" onclick="cvToggle();return false" id="cvToggleText">New here? Create account</a></p>
-<p class="note" id="cvAuthMsg"></p>
-</div>
-<div class="cv-hidden" id="cvDash">
-<div class="cv-card"><h3 id="cvDashTitle" style="margin-top:0">Dashboard</h3><p class="note" id="cvWho"></p><button class="btn ghost" onclick="cvLogout()">Logout</button></div>
-<div class="cv-card cv-hidden" id="cvAdmin"><h3 style="margin-top:0">Super Admin</h3>
-<div class="cv-grid"><div class="cv-stat"><b id="cvStatShops">-</b>Shops</div><div class="cv-stat"><b id="cvStatBookings">-</b>Bookings</div></div>
-<h3>All shops</h3><div id="cvShopList"></div></div>
-<div id="cvOwner">
-<div class="cv-card"><h3 style="margin-top:0">Connect Instagram</h3><p style="color:var(--muted)">Connect your salon Instagram so Calvone can reply to DMs automatically.</p><button class="btn" style="border:0" onclick="cvConnectIG()">Connect Instagram</button><p class="note" id="cvIgMsg"></p></div>
-<div class="cv-card"><h3 style="margin-top:0">Shop Setup</h3>
-<label>Salon name</label><input class="cv-input" id="cvSName">
-<label>Address</label><input class="cv-input" id="cvSAddress">
-<label>Phone / WhatsApp</label><input class="cv-input" id="cvSPhone">
-<label>Opening time</label><input class="cv-input" id="cvSOpen" type="time">
-<label>Closing time</label><input class="cv-input" id="cvSClose" type="time">
-<label>Closed day</label><select class="cv-input" id="cvSClosed"><option>None</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
-<button class="btn" style="border:0" onclick="cvSaveShop()">Save Shop Details</button><p class="note" id="cvShopMsg"></p></div>
-<div class="cv-card"><h3 style="margin-top:0">My Services</h3><div id="cvServiceList"></div>
-<label>Service name</label><input class="cv-input" id="cvSvName" placeholder="Haircut">
-<label>Price (₹)</label><input class="cv-input" id="cvSvPrice" type="number" placeholder="299">
-<label>Time needed (minutes)</label><input class="cv-input" id="cvSvTime" type="number" placeholder="30">
-<button class="btn ghost" onclick="cvAddService()">+ Add Service</button></div>
-<div class="cv-card"><h3 style="margin-top:0">Bookings</h3><div id="cvBookingList"></div></div>
-</div></div>
-</section>
-<script>
-const cvDb=supabase.createClient("https://apvdarrqsjicgqvttsef.supabase.co","sb_publishable_epS35eDQAkCMY5EglGbhnQ_LlzxpBYG");
-let cvUser=null,cvProfile=null,cvIsSignup=false;const $=id=>document.getElementById(id);
-function cvToggle(){cvIsSignup=!cvIsSignup;$("cvAuthTitle").textContent=cvIsSignup?"Create Account":"Login";$("cvAuthBtn").textContent=cvIsSignup?"Create Account":"Login";$("cvToggleText").textContent=cvIsSignup?"Already have an account? Login":"New here? Create account";$("cvSignup").classList.toggle("cv-hidden",!cvIsSignup);}
-async function cvAuthSubmit(){const email=$("cvEmail").value.trim(),password=$("cvPassword").value,msg=$("cvAuthMsg");msg.textContent="Please wait...";
-if(cvIsSignup){const{data,error}=await cvDb.auth.signUp({email,password});if(error){msg.textContent=error.message;return;}if(data.user)await cvDb.from("profiles").upsert({id:data.user.id,email:email,salon_name:$("cvSalon").value.trim(),role:"owner",plan:"trial"});msg.textContent="Account created. Now login.";cvToggle();}
-else{const{data,error}=await cvDb.auth.signInWithPassword({email,password});if(error){msg.textContent=error.message;return;}cvUser=data.user;cvLoadDash();}}
-async function cvLogout(){await cvDb.auth.signOut();location.reload();}
-async function cvLoadDash(){const{data}=await cvDb.from("profiles").select("*").eq("id",cvUser.id).maybeSingle();cvProfile=data||{role:"owner"};if(cvUser.email==="biswasniranjan549@gmail.com")cvProfile.role="super_admin";
-document.body.classList.add("cv-logged-in");$("cvAuth").classList.add("cv-hidden");$("cvDash").classList.remove("cv-hidden");$("cvNavBtn").textContent="Dashboard";
-$("cvWho").innerHTML=cvUser.email+' <span class="cv-badge">'+cvProfile.role+'</span>';
-if(cvProfile.role==="super_admin"){$("cvDashTitle").textContent="Calvone Control Room";$("cvAdmin").classList.remove("cv-hidden");$("cvOwner").classList.add("cv-hidden");$("cvOwner").style.display="none";
-const shopsRes=await cvDb.from("profiles").select("*");const shops={data:(shopsRes.data||[]).filter(x=>x.role!=="super_admin")};const bookings=await cvDb.from("bookings").select("*");
-$("cvStatShops").textContent=(shops.data||[]).length;$("cvStatBookings").textContent=(bookings.data||[]).length;
-$("cvShopList").innerHTML=(shops.data||[]).map(x=>'<div class="cv-row"><span>'+(x.salon_name||"(no salon)")+'<br><small>'+(x.email||"")+'</small></span><span class="cv-badge">'+(x.role||"owner")+' · '+(x.plan||"-")+'</span></div>').join("")||"<p>No shops yet.</p>";}
-else{$("cvDashTitle").textContent=cvProfile.salon_name||"My Salon";cvLoadShop();cvLoadServices();cvLoadBookings();}
-document.getElementById("app").scrollIntoView({behavior:"smooth"});}
-async function cvLoadShop(){const{data}=await cvDb.from("shop_settings").select("*").eq("owner_id",cvUser.id).maybeSingle();if(!data)return;
-$("cvSName").value=data.salon_name||"";$("cvSAddress").value=data.address||"";$("cvSPhone").value=data.phone||"";$("cvSOpen").value=data.open_time||"";$("cvSClose").value=data.close_time||"";$("cvSClosed").value=data.closed_day||"None";}
-async function cvSaveShop(){const row={owner_id:cvUser.id,salon_name:$("cvSName").value,address:$("cvSAddress").value,phone:$("cvSPhone").value,open_time:$("cvSOpen").value||null,close_time:$("cvSClose").value||null,closed_day:$("cvSClosed").value};
-const{error}=await cvDb.from("shop_settings").upsert(row,{onConflict:"owner_id"});$("cvShopMsg").textContent=error?error.message:"Saved ✓";
-await cvDb.from("profiles").update({salon_name:$("cvSName").value}).eq("id",cvUser.id);}
-async function cvLoadServices(){const{data}=await cvDb.from("services").select("*").eq("owner_id",cvUser.id).order("created_at");
-$("cvServiceList").innerHTML=(data||[]).map(x=>'<div class="cv-row"><span>'+x.name+'</span><span>₹'+x.price+' · '+(x.duration_minutes||30)+' min</span></div>').join("")||"<p>No services yet.</p>";}
-async function cvAddService(){if(!$("cvSvName").value||!$("cvSvPrice").value)return alert("Please enter a service name and price");
-const{error}=await cvDb.from("services").insert({owner_id:cvUser.id,name:$("cvSvName").value,price:+$("cvSvPrice").value,duration_minutes:+$("cvSvTime").value||30});
-if(error)return alert(error.message);$("cvSvName").value=$("cvSvPrice").value=$("cvSvTime").value="";cvLoadServices();}
-async function cvLoadBookings(){const{data}=await cvDb.from("bookings").select("*").eq("owner_id",cvUser.id).order("created_at",{ascending:false});
-$("cvBookingList").innerHTML=(data||[]).map(b=>'<div class="cv-row"><span>'+(b.customer_name||"Customer")+'<br><small>'+(b.service_name||"")+' '+(b.booking_date||"")+' '+(b.booking_time||"")+'</small></span><span class="cv-badge">'+(b.status||"pending")+'</span></div>').join("")||"<p>No bookings yet.</p>";}
-function cvConnectIG(){$("cvIgMsg").textContent="Instagram connection is coming soon. We are completing the final approval.";}
-(async()=>{const{data}=await cvDb.auth.getSession();if(data.session){cvUser=data.session.user;cvLoadDash();}})();
-</script>
-<section id="start" style="padding-top:20px">
-<div class="cta">
-<h2>Stop losing bookings to slow replies.</h2>
-<p>Email us about your salon and we’ll get back to you with the next steps.</p>
-<a class="btn" href="mailto:calvoneai@gmail.com?subject=Calvone%20early%20access">Email calvoneai@gmail.com</a>
-</div>
-</section>
-<a class="btn sticky" id="sticky" href="#pricing">Get early access</a>
-<footer><span>Calvone · <a href="mailto:calvoneai@gmail.com">calvoneai@gmail.com</a></span><span><a href="#about">About Me</a> · <a href="#privacy">Privacy Policy</a> · © 2026 Calvone. All rights reserved.</span></footer>
-</div>
-
-<script>
-(function(){
-var c=document.getElementById('chat');if(!c)return;
-var S=[['me','Hi, any balayage slots this Saturday?'],['ai','Yes! 11:00 and 2:30 are open with Mia. Which works?'],['me','2:30 please'],['ai','Booked. I’ll remind you the day before.'],['bk']];
-function add(t,x){var d=document.createElement('div');if(t==='bk'){d.className='bk';d.innerHTML='<b>✓ Booked</b><br>Balayage · Sat 2:30 PM · Mia<br><small>Added to your calendar</small>';}else{d.className='m '+t;d.textContent=x;}c.appendChild(d);return d;}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){S.forEach(function(s){add(s[0],s[1]);});return;}
-function play(i){
-if(i>=S.length){setTimeout(function(){c.style.opacity=0;setTimeout(function(){c.innerHTML='';c.style.opacity=1;play(0);},500);},4000);return;}
-var s=S[i];
-if(s[0]==='ai'){var t=document.createElement('div');t.className='m ai typing';t.innerHTML='<i></i><i></i><i></i>';c.appendChild(t);setTimeout(function(){c.removeChild(t);add(s[0],s[1]);play(i+1);},1300);}
-else{setTimeout(function(){add(s[0],s[1]);play(i+1);},i===0?700:1000);}
-}
-play(0);
-})();
-</script>
-<script>
-(function(){
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
-var st=document.getElementById('stage'),sc=document.getElementById('scene');
-var tx=6,ty=-16,cx=6,cy=-16,run=false;
-function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;sc.style.transform='rotateX('+cx+'deg) rotateY('+cy+'deg)';if(Math.abs(tx-cx)>.05||Math.abs(ty-cy)>.05){requestAnimationFrame(loop);}else{run=false;}}
-function kick(){if(!run){run=true;requestAnimationFrame(loop);}}
-st.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ty=-16+x*26;tx=6-y*18;kick();});
-st.addEventListener('pointerleave',function(){tx=6;ty=-16;kick();});
-var d=document.getElementById('d3'),t=false;
-function upd(){t=false;var r=d.getBoundingClientRect(),h=innerHeight;if(r.top>h*1.2||r.bottom<0)return;var p=Math.min(1,Math.max(0,(h-r.top)/(h*.75)));d.style.setProperty('--dx',(32*(1-p))+'deg');}
-addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();
-document.querySelectorAll('.tilt').forEach(function(el){
-el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ty',(x*10)+'deg');el.style.setProperty('--tx',(-y*10)+'deg');});
-el.addEventListener('pointerleave',function(){el.style.setProperty('--ty','0deg');el.style.setProperty('--tx','0deg');});});
-})();
-</script>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
-<div class="sheet">
-<button class="x" id="mx" type="button" aria-label="Close">✕</button>
-<h3 id="mt">Calvone Growth</h3>
-<div class="mprice"><span id="mpv">$500</span> <small>first month</small></div>
-<ul class="mi" id="mi"><li>We set Calvone up for your salon personally</li><li>After that, billed monthly by invoice. Stop before the next invoice.</li><li>Full refund if we can’t set it up</li></ul>
-<p class="ml" id="ml">Pay with PayPal or a debit/credit card</p>
-<div id="pp-box"></div>
-<p class="mn" id="mn">Prefer bank transfer or Wise? Questions? Email <a href="mailto:calvoneai@gmail.com">calvoneai@gmail.com</a></p>
-</div></div>
-<script src="https://www.paypal.com/sdk/js?client-id=BAAc-uzbq3TusCpjBqPITrzToKeEeVL12hxAboReb0aFI-sVXZ6R92R1rXzxQd4BXc2rDGzcsxw1m5Bpng&currency=USD&components=buttons&disable-funding=venmo,paylater"></script>
-<script>
-(function(){
-var PL={starter:{n:'Calvone Starter',a:'200.00',p:'$200'},growth:{n:'Calvone Growth',a:'500.00',p:'$500'},studio:{n:'Calvone Studio',a:'1000.00',p:'$1,000'}};
-var cur=PL.growth,m=document.getElementById('modal'),box=document.getElementById('pp-box'),mt=document.getElementById('mt'),rendered=false,done=false,last=null;
-function msg(t){var p=document.createElement('p');p.textContent=t;p.style.margin='0';box.replaceChildren(p);}
-function fb(){box.innerHTML='<p style="margin:0">PayPal checkout isn’t loading right now. Email <a href="mailto:calvoneai@gmail.com?subject=Calvone%20plan">calvoneai@gmail.com</a> and we’ll send you a PayPal invoice.</p>';}
-function render(){
-if(rendered)return;rendered=true;
-if(!window.paypal){fb();return;}
-paypal.Buttons({style:{layout:'vertical',height:46,tagline:false,label:'pay'},
-createOrder:function(d,a){return a.order.create({purchase_units:[{description:cur.n+', first month',amount:{currency_code:'USD',value:cur.a}}]});},
-onApprove:function(d,a){return a.order.capture().then(function(o){done=true;mt.textContent='Thank you!';['mi','ml','mn'].forEach(function(i){document.getElementById(i).hidden=true;});msg('Payment received. We’ll contact you at '+((o.payer&&o.payer.email_address)||'your PayPal email')+' to start setup.');});},
-onError:function(){msg('Payment could not be completed. Please try again, or email calvoneai@gmail.com.');}
-}).render('#pp-box').catch(fb);}
-function openM(k){
-cur=PL[k];
-if(done){done=false;rendered=false;box.innerHTML='';['mi','ml','mn'].forEach(function(i){document.getElementById(i).hidden=false;});}
-mt.textContent=cur.n;document.getElementById('mpv').textContent=cur.p;
-last=document.activeElement;m.hidden=false;document.body.classList.add('lock');render();document.getElementById('mx').focus();}
-function closeM(){m.hidden=true;document.body.classList.remove('lock');if(last&&last.focus)last.focus();}
-document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){openM(b.dataset.plan);});});
-document.getElementById('mx').addEventListener('click',closeM);
-m.addEventListener('click',function(e){if(e.target===m)closeM();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)closeM();});
-})();
-</script>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-var r1=$('r1'),r2=$('r2'),r3=$('r3');
-function calc(){var w=+r1.value,v=+r2.value,p=+r3.value;$('v1').textContent=w;$('v2').textContent='$'+v;$('v3').textContent=p+'%';
-var m=Math.round(w*4.33*(p/100)*v);$('out').textContent='$'+m.toLocaleString('en-US');
-var t;if(m>=500){t='That’s about '+(m/500).toFixed(1).replace('.0','')+'x the Growth plan ($500 per month).';}else if(m>=200){t='That more than covers the Starter plan ($200 per month).';}else{t='Even a small recovery adds up every month.';}
-$('cmp').textContent=t;}
-[r1,r2,r3].forEach(function(r){r.addEventListener('input',calc);});calc();
-var st=$('sticky'),secs=[$('pricing').parentNode,$('start')],vis={};
-function upd(){var any=vis[0]||vis[1]||window.scrollY<600;st.classList.toggle('show',!any);}
-addEventListener('scroll',upd,{passive:true});upd();
-if(!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(es){es.forEach(function(e){vis[secs.indexOf(e.target)]=e.isIntersecting;});upd();}).observe(secs[0]);
-var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[secs.indexOf(e.target)]=e.isIntersecting;});upd();});
-secs.forEach(function(x){io.observe(x);});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.08});
-document.querySelectorAll('.wrap > section').forEach(function(el){el.classList.add('rv');rv.observe(el);});
-})();
-</script>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>.cv-input{width:100%;padding:13px 16px;margin:6px 0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}.cv-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;margin:18px 0}.cv-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.cv-badge{background:var(--lilac);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700}.cv-hidden{display:none!important}.cv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.cv-stat{background:var(--lilac);border-radius:18px;padding:18px}.cv-stat b{font-size:30px;display:block}nav{display:flex;justify-content:space-between;align-items:center;gap:10px}nav .btn{white-space:nowrap}.cv-paynote{text-align:right;font-size:12px;color:#C9BCDC;margin-top:6px}@media(max-width:560px){.nav-early{display:none!important}}body.cv-logged-in .stage,body.cv-logged-in footer,body.cv-logged-in #sticky{display:none!important}body.cv-logged-in .wrap>section:not(#app){display:none!important}
+/* Beautiful dashboard */
+body.cv-logged-in{background:linear-gradient(180deg,#2A0E1A 0,#3A1230 300px,#FFF7F8 301px);min-height:100vh}
+body.cv-logged-in #app{max-width:920px;margin:0 auto;padding:36px 18px 60px}
+body.cv-logged-in #app>h2{color:#fff;font-size:36px;margin-bottom:22px}
+.cv-card{border-radius:26px;box-shadow:0 20px 48px rgba(42,14,26,.13);border:1px solid #F3E2EC;padding:30px}
+#cvDashTitle{font-size:30px;letter-spacing:-.02em}
+.cv-grid{gap:16px}
+.cv-stat{background:linear-gradient(135deg,#FFF0F5,#F3E8FF);border:1px solid #F3D7E6;border-radius:22px;padding:24px}
+.cv-stat b{font-size:42px;color:#D6336C;line-height:1}
+.cv-row{padding:16px 6px;border-radius:14px}
+.cv-row:hover{background:#FFF7F8}
+.cv-badge{background:#FCE7F1;color:#B4235F;padding:5px 13px}
+#cvShopList:empty::after{content:"No salons yet";color:var(--muted)}
+@media(max-width:560px){body.cv-logged-in #app>h2{font-size:29px}.cv-card{padding:22px}}
+nav{position:relative;z-index:50;background:transparent;padding:6px 0 2px;align-items:flex-start}.logo{margin-top:0;height:46px;display:inline-flex;align-items:center;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+@keyframes cvZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.stage{display:flex;align-items:flex-start}.stage .wrap{width:100%}.hero{grid-template-columns:1fr!important;text-align:center;justify-items:center;padding:60px 0 90px}.hero .lead{margin-left:auto;margin-right:auto}.hero .row{justify-content:center}.sw{height:480px}@media(max-width:860px){.nav-early{display:none!important}.hero{padding:30px 0 70px}.stage .lead{font-size:17px;line-height:1.55;color:#E9E0F4}.sw{transform:none;height:460px;margin:0 auto;max-width:340px;width:100%}.phone{inset:0 24px}.chat{font-size:15px}.fl{padding:10px 13px;font-size:13px}.f1{left:-34px;top:292px}.f2{right:-6px;top:44px}.f3{right:0;bottom:26px}}
+</style><style>@media(max-width:860px){.hero{padding-bottom:96px!important}.sw{height:470px!important;margin:6px auto 8px!important}.f1{left:-6px!important}.f2{right:-4px!important}.f3{right:-4px!important;bottom:18px!important}.sticky{box-sizing:border-box;width:196px!important;margin-left:-98px!important;padding:12px 10px!important;font-size:15px!important;white-space:nowrap!important}}</style><style>
+.hero{grid-template-columns:1.05fr .95fr!important;text-align:left!important;justify-items:stretch!important;align-items:center;padding:36px 0 84px!important}
+.hero .lead{margin-left:0!important;margin-right:0!important}
+.hero .row{justify-content:flex-start!important}
+.sw{height:540px!important;max-width:none!important}
+@media(max-width:860px){
+.hero{grid-template-columns:1.08fr .92fr!important;gap:8px!important;padding:22px 0 76px!important}
+.hero h1{font-size:29px!important;line-height:1.08!important}
+.stage .lead{font-size:13px!important;line-height:1.45!important}
+.hero .row{flex-direction:column;align-items:flex-start;gap:8px}
+.hero .row .btn{padding:10px 16px!important;font-size:13.5px!important}
+.hero .note{font-size:11px!important}
+.sw{height:430px!important;margin:0!important}
+.phone{inset:0 4px!important;border-width:5px!important;border-radius:34px!important;padding:14px 9px!important}
+.chat{font-size:11px!important;gap:6px!important}
+.fl{font-size:10.5px!important;padding:7px 9px!important;border-radius:12px!important}
+.fl b{font-size:15px!important}
+.f1{left:-26px!important;top:268px!impor
