@@ -527,7 +527,7 @@ cvLockRow("cvRowWeb","cvWebBadge",lv<2,"Growth");
 cvLockRow("cvRowAI",null,lv<3,"Pro");}
 function cvConnectChannel(name){if(!cvPlanAllows(name)){$("cvIgMsg").textContent=name+" is not included in your plan. Please upgrade to use it.";return;}$("cvIgMsg").textContent=name+" connection is coming soon. We are completing the final approval.";}
 function cvConnectIG(){$("cvIgMsg").textContent="Instagram connection is coming soon. We are completing the final approval.";}
-if(localStorage.getItem("cv_paid_plan"))$("cvToggleWrap").classList.remove("cv-hidden");cvDb.auth.onAuthStateChange((e,session)=>{if(session&&!cvUser){cvUser=session.user;cvLoadDash();}});(async()=>{const{data}=await cvDb.auth.getSession();if(data.session&&!cvUser){cvUser=data.session.user;cvLoadDash();}})();
+if(localStorage.getItem("cv_paid_plan"))$("cvToggleWrap").classList.remove("cv-hidden");(async()=>{var h=location.hash;var i=h.indexOf("access_token=");if(i>-1){var q=new URLSearchParams(h.slice(i));var at=q.get("access_token"),rt=q.get("refresh_token");if(at&&rt){await cvDb.auth.setSession({access_token:at,refresh_token:rt});history.replaceState(null,"",location.pathname);}}})();cvDb.auth.onAuthStateChange((e,session)=>{if(session&&!cvUser){cvUser=session.user;cvLoadDash();}});(async()=>{const{data}=await cvDb.auth.getSession();if(data.session&&!cvUser){cvUser=data.session.user;cvLoadDash();}})();
 </script>
 <section id="start" style="padding-top:20px">
 <div class="cta">
