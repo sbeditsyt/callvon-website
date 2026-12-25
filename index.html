@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- CALVONE LATEST VERSION - 24 DEC - CONNECT INSTAGRAM WORKING -->
 <title>Calvone | AI receptionist for salons</title>
 <meta name="description" content="Calvone replies to Instagram, Facebook and website messages, answers phone calls, books appointments and shows your daily sales for beauty salons.">
 <meta name="claude:search" content="Premium 3D landing page for Calvone, an AI front desk for beauty salons and clinics. A tilting 3D phone with an Instagram booking chat, floating glass cards, a dashboard that rotates flat on scroll, steps and pricing. Dark violet hero with rose glow, similar to a modern SaaS product page.">
@@ -251,7 +250,7 @@ nav{position:relative;z-index:50;background:transparent;padding:6px 0 2px;align-
 <h1>Every message to your salon becomes a booked appointment.</h1>
 <p class="lead">Calvone replies to Instagram, Facebook and website messages in seconds, answers your phone calls on the Pro plan, books the slot in your calendar, and shows you today’s sales on one screen.</p>
 <div class="row"><a class="btn" href="#pricing">Get early access</a><a class="btn ghost" href="#dashboard">See the dashboard</a></div>
-<p class="note">Latest version - 24 Dec - Connect update. Set it up yourself in minutes. Questions first? Email calvoneai@gmail.com.</p>
+<p class="note">Set it up yourself in minutes. Questions first? Email calvoneai@gmail.com.</p>
 </div>
 <div class="sw" aria-label="3D illustration of an Instagram booking chat">
 <div class="scene" id="scene">
@@ -407,11 +406,11 @@ nav{position:relative;z-index:50;background:transparent;padding:6px 0 2px;align-
 </section>
 
 <section id="app" style="padding-top:20px">
-<h2>Your Calvone dashboard. <span style="font-size:13px;opacity:.7">Latest version</span></h2>
+<h2>Your Calvone dashboard.</h2>
 <div class="cv-card" id="cvAuth">
 <h3 id="cvAuthTitle" style="margin-top:0">Login</h3>
 <label>Email</label><input class="cv-input" id="cvEmail" type="email" placeholder="you@gmail.com">
-<label>Password</label><div style="position:relative"><input class="cv-input" id="cvPassword" type="password" placeholder="Your password" style="padding-right:48px;width:100%;box-sizing:border-box"><button type="button" aria-label="Show password" onclick="var p=document.getElementById('cvPassword');p.type=p.type==='password'?'text':'password';this.style.opacity=p.type==='password'?'1':'.45'" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<label>Password</label><input class="cv-input" id="cvPassword" type="password" placeholder="Your password">
 <div id="cvSignup" class="cv-hidden"><label>Salon name</label><input class="cv-input" id="cvSalon" placeholder="e.g. Velvet Glow Salon"></div>
 <button class="btn" style="width:100%;border:0" id="cvAuthBtn" onclick="cvAuthSubmit()">Login</button>
 <button class="btn ghost" style="width:100%;margin-top:10px" id="cvGoogleBtn" onclick="cvGoogleSignup()"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:-4px;margin-right:8px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>
@@ -423,7 +422,7 @@ nav{position:relative;z-index:50;background:transparent;padding:6px 0 2px;align-
 <div class="cv-card"><h3 id="cvDashTitle" style="margin-top:0">Dashboard</h3><p class="note" id="cvWho"></p><button class="btn ghost" onclick="cvLogout()">Logout</button></div>
 <div class="cv-card cv-hidden" id="cvAdmin"><h3 style="margin-top:0">Super Admin</h3>
 <div class="cv-grid"><div class="cv-stat"><b id="cvStatShops">-</b>Shops</div><div class="cv-stat"><b id="cvStatBookings">-</b>Bookings</div></div>
-<h3>All salons</h3><div id="cvShopList"></div><h3>Demo requests</h3><div id="cvDemoList"></div><h3>Connect Your Channels</h3><div style="display:flex;flex-direction:column;gap:10px"><button class="btn" style="border:0" onclick="cvConnectChannel('Instagram')">Connect Instagram</button><button class="btn" style="border:0" onclick="cvConnectChannel('Facebook')">Connect Facebook</button><button class="btn ghost" onclick="cvConnectChannel('Website Chat')">Connect Website</button></div></div>
+<h3>All salons</h3><div id="cvShopList"></div><h3>Demo requests</h3><div id="cvDemoList"></div></div>
 <div id="cvOwner">
 <div class="cv-grid" id="cvOwnerStats" style="margin-bottom:18px">
 <div class="cv-stat"><span>Bookings today</span><b id="cvTodayCount">0</b></div>
@@ -480,7 +479,7 @@ cvProfile=data||{role:"owner"};if(cvUser.email==="biswasniranjan549@gmail.com")c
 if(data&&cvProfile.role!=="super_admin"){var expired=!data.subscription_end||new Date(data.subscription_end)<new Date();if(expired&&localStorage.getItem("cv_paid_plan")){var upd=await cvDb.from("profiles").update({plan:localStorage.getItem("cv_paid_plan"),subscription_end:cvEnd30(),subscription_status:"active"}).eq("id",cvUser.id).select().maybeSingle();if(upd.data){data=upd.data;cvProfile=data;expired=false;}}if(!expired)localStorage.removeItem("cv_paid_plan");if(expired){await cvDb.from("profiles").update({subscription_status:"expired"}).eq("id",cvUser.id);await cvDb.auth.signOut();$("cvAuthMsg").innerHTML='Your subscription has ended. Please choose a plan and pay again to continue. <a href="#pricing">See pricing</a>';document.getElementById("app").scrollIntoView({behavior:"smooth"});return;}}if(!data&&cvProfile.role!=="super_admin"){await cvDb.auth.signOut();$("cvAuthMsg").innerHTML='Payment required. Please choose a plan and complete your payment first. <a href="#pricing">See pricing</a>';document.getElementById("app").scrollIntoView({behavior:"smooth"});return;}
 localStorage.setItem("cv_returning","1");document.body.classList.add("cv-logged-in");$("cvAuth").classList.add("cv-hidden");$("cvDash").classList.remove("cv-hidden");$("cvNavBtn").textContent="Dashboard";
 $("cvWho").innerHTML=cvUser.email+' <span class="cv-badge">'+cvProfile.role+'</span>';
-if(cvProfile.role==="super_admin"){$("cvDashTitle").textContent="Calvone Control Room";$("cvAdmin").classList.remove("cv-hidden");
+if(cvProfile.role==="super_admin"){$("cvDashTitle").textContent="Calvone Control Room";$("cvAdmin").classList.remove("cv-hidden");$("cvOwner").classList.add("cv-hidden");
 const shopsRes=await cvDb.from("profiles").select("*");const shops={data:(shopsRes.data||[]).filter(x=>x.role!=="super_admin")};const bookings=await cvDb.from("bookings").select("*");
 $("cvStatShops").textContent=(shops.data||[]).length;$("cvStatBookings").textContent=(bookings.data||[]).length;
 $("cvShopList").innerHTML=(shops.data||[]).map(x=>'<div class="cv-row"><span>'+(x.salon_name||"(no salon)")+'<br><small>'+(x.email||"")+'</small></span><span class="cv-badge">'+(x.role||"owner")+' · '+(x.plan||"-")+'</span></div>').join("")||"<p>No salons yet.</p>";
@@ -526,8 +525,8 @@ function cvApplyPlanLocks(){var lv=cvPlanLevel();var names=["","Starter","Growth
 if(lv<2){$("cvOwnerStats").classList.add("cv-hidden");$("cvBookingsCard").classList.add("cv-hidden");}
 cvLockRow("cvRowWeb","cvWebBadge",lv<2,"Growth");
 cvLockRow("cvRowAI",null,lv<3,"Pro");}
-function cvConnectChannel(name){if(!cvPlanAllows(name)){$("cvIgMsg").textContent=name+" is not included in your plan. Please upgrade to use it.";return;}if(name==="Instagram"){location.href="/api/instagram/connect";return;}$("cvIgMsg").textContent=name+" connection is coming soon. We are completing the final approval.";}
-function cvConnectIG(){location.href="/api/instagram/connect";}
+function cvConnectChannel(name){if(!cvPlanAllows(name)){$("cvIgMsg").textContent=name+" is not included in your plan. Please upgrade to use it.";return;}if(name==="Instagram"){location.href="https://www.facebook.com/dialog/oauth?client_id=1198397996219014&config_id=1655998202940729&display=popup&override_default_response_type=true&redirect_uri=https%3A%2F%2Fcalvone.vercel.app%2Fapi%2Finstagram%2Fcallback&response_type=code&prompt=login&state="+encodeURIComponent(cvUser?cvUser.id:"test");return;}$("cvIgMsg").textContent=name+" connection is coming soon. We are completing the final approval.";}
+function cvConnectIG(){location.href="https://www.facebook.com/dialog/oauth?client_id=1198397996219014&config_id=1655998202940729&display=popup&override_default_response_type=true&redirect_uri=https%3A%2F%2Fcalvone.vercel.app%2Fapi%2Finstagram%2Fcallback&response_type=code&prompt=login&state="+encodeURIComponent(cvUser?cvUser.id:"test");}
 if(localStorage.getItem("cv_paid_plan"))$("cvToggleWrap").classList.remove("cv-hidden");(async()=>{var h=location.hash;var i=h.indexOf("access_token=");if(i>-1){var q=new URLSearchParams(h.slice(i));var at=q.get("access_token"),rt=q.get("refresh_token");if(at&&rt){await cvDb.auth.setSession({access_token:at,refresh_token:rt});history.replaceState(null,"",location.pathname);}}})();cvDb.auth.onAuthStateChange((e,session)=>{if(session&&!cvUser){cvUser=session.user;cvLoadDash();}});(async()=>{const{data}=await cvDb.auth.getSession();if(data.session&&!cvUser){cvUser=data.session.user;cvLoadDash();}})();
 </script>
 <section id="start" style="padding-top:20px">
