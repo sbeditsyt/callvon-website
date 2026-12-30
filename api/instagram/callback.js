@@ -11,6 +11,7 @@ export default async function handler(req,res){
   if(!page) return res.redirect('https://calvone.vercel.app/?instagram=connected&pages=no_page');
   const ig=page.instagram_business_account;
   await fetch(`https://graph.facebook.com/v21.0/${page.id}/subscribed_apps?subscribed_fields=messages,messaging_postbacks,feed&access_token=${page.access_token}`,{method:'POST'});
+  await fetch(`https://graph.facebook.com/v21.0/${ig.id}/subscribed_apps?subscribed_fields=comments,messages&access_token=${page.access_token}`,{method:'POST'});
   const key=process.env.SUPABASE_SERVICE_ROLE_KEY||'sb_publishable_epS35eDQAkCMY5EglGbhnQ_LlzxpBYG';
   const save=await fetch('https://apvdarrqsjicgqvttsef.supabase.co/rest/v1/instagram_connections?on_conflict=instagram_id',{
    method:'POST',
@@ -22,4 +23,3 @@ export default async function handler(req,res){
  }catch(e){
   return res.redirect('https://calvone.vercel.app/?instagram=failed&error='+encodeURIComponent(String(e.message||e).slice(0,120)));
  }
-}
