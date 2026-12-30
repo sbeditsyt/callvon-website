@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     const code = req.query.code;
     if (!code) return res.redirect("/?instagram=error_no_code");
 
-    const secret = process.env.META_APP_SECRET || process.env.FACEBOOK_APP_SECRET || process.env.APP_SECRET;
+    const secret = process.env.INSTAGRAM_APP_SECRET || process.env.META_APP_SECRET;
     if (!secret) return res.redirect("/?instagram=error_no_secret");
 
     const p = new URLSearchParams({
