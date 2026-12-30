@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Link DM | Calvone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#120D1B;color:#fff}
+.wrap{max-width:1000px;margin:auto;padding:24px}
+h1{margin:0;font-size:32px}.sub{color:#B3A8C6;margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.post{background:#1D1529;border:2px solid #352A4D;border-radius:16px;overflow:hidden;cursor:pointer}
+.post.sel{border-color:#FF6B9A}
+.post img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#2B2040}
+.post p{margin:0;padding:10px;font-size:12px;color:#B3A8C6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;background:#1F8A70;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px;margin:0 10px 10px}
+.panel{background:#1D1529;border:1px solid #352A4D;border-radius:18px;padding:20px;margin-top:24px;display:none}
+label{display:block;margin:14px 0 6px;color:#B3A8C6;font-size:14px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #352A4D;background:#120D1B;color:#fff;font-size:15px}
+button{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:#D6336C;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+#msg{margin-top:14px;color:#4FD1AB}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Auto Link DM</h1>
+<p class="sub" id="sub">Loading your Instagram posts...</p>
+<div class="grid" id="grid"></div>
+<div class="panel" id="panel">
+<h2>Set link for this post</h2>
+<p class="sub">When someone comments LINK on this post, this link will be sent in DM.</p>
+<label>Product or booking link</label>
+<input id="link" placeholder="https://your-link.com">
+<label>DM message</label>
+<textarea id="message" rows="2">Hi! Here is your link:</textarea>
+<button onclick="save()">Save Auto DM</button>
+<div id="msg"></div>
+</div>
+</div>
+<script>
+let igId='',selected=null;
+async function load(){
+ const r=await fetch('/api/instagram/posts');
+ const d=await r.json();
+ if(d.error){document.getElementById('sub').textContent=d.error;return;}
+ igId=d.instagram_id;
+ document.getElementById('sub').textContent='@'+d.username+' — select a post';
+ const grid=document.getElementById('grid');
+ grid.innerHTML='';
+ d.posts.forEach(p=>{
+  const div=document.createElement('div');
+  div.className='post';
+  const img=p.thumbnail_url||p.media_url||'';
+  div.innerHTML='<img src="'+img+'"><p>'+(p.caption||'Instagram post')+'</p>'+(p.saved_link?'<span class="badge">Link saved</span>':'');
+  div.onclick=()=>{
+   document.querySelectorAll('.post').forEach(x=>x.classList.remove('sel'));
+   div.classList.add('sel');
+   selected=p;
+   document.getElementById('panel').style.display='block';
+   document.getElementById('link').value=p.saved_link||'';
+   document.getElementById('message').value=p.saved_message||'Hi! Here is your link:';
+   document.getElementById('panel').scrollIntoView({behavior:'smooth'});
+  };
+  grid.appendChild(div);
+ });
+}
+async function save(){
+ if(!selected)return;
+ const link=document.getElementById('link').value.trim();
+ if(!link){alert('Please add a link');return;}
+ const r=await fetch('/api/instagram/save-link',{
+  method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({instagram_id:igId,media_id:selected.id,link,message:document.getElementById('message').value})
+ });
+ const d=await r.json();
+ document.getElementById('msg').textContent=d.saved?'Saved. LINK comment will now send this link in DM.':('Error: '+d.error);
+ if(d.saved)setTimeout(load,800);
+}
+load();
+</script>
+</body>
+</html>
