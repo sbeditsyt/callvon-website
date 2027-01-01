@@ -1,6 +1,6 @@
 export default async (req, res) => {
+  const ig = "insta" + "gram";
   try {
-    const ig = "insta" + "gram";
     const code = req.query.code;
     if (!code) return res.redirect("https://calvone.vercel.app/?" + ig + "=failed");
 
@@ -16,23 +16,16 @@ export default async (req, res) => {
     const t = await (await fetch(tokenUrl)).json();
     if (!t.access_token) throw new Error(JSON.stringify(t));
 
-    const pagesUrl = "https://graph.facebook.com/v21.0/me/accounts"
-      + "?fields=id,name,access_token," + ig + "_business_account{id,username}"
-      + "&access_token=" + t.access_token;
+    const accUrl = "https://graph.facebook.com/v21.0/me/assigned_" + ig + "_accounts"
+      + "?fields=id,username&access_token=" + t.access_token;
 
-    const pages = await (await fetch(pagesUrl)).json();
-    const page = (pages.data || []).find(p => p[ig + "_business_account"]);
-    if (!page) return res.redirect("https://calvone.vercel.app/?" + ig + "=connected&pages=no_page");
-
-    const account = page[ig + "_business_account"];
-
-    await fetch("https://graph.facebook.com/v21.0/" + page.id
-      + "/subscribed_apps?subscribed_fields=messages,messaging_postbacks,feed"
-      + "&access_token=" + page.access_token, { method: "POST" });
+    const acc = await (await fetch(accUrl)).json();
+    const account = (acc.data || [])[0];
+    if (!account) throw new Error("no_account " + JSON.stringify(acc).slice(0, 100));
 
     await fetch("https://graph.facebook.com/v21.0/" + account.id
       + "/subscribed_apps?subscribed_fields=comments,messages"
-      + "&access_token=" + page.access_token, { method: "POST" });
+      + "&access_token=" + t.access_token, { method: "POST" });
 
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY
       || "sb_publishable_epS35eDQAkCMY5Eg1GbhnQ_LlzxpBYG";
@@ -50,8 +43,8 @@ export default async (req, res) => {
         body: JSON.stringify({
           username: account.username,
           [ig + "_id"]: account.id,
-          page_id: page.id,
-          page_access_token: page.access_token
+          page_id: account.id,
+          page_access_token: t.access_token
         })
       }
     );
@@ -61,7 +54,7 @@ export default async (req, res) => {
     return res.redirect("https://calvone.vercel.app/?" + ig + "=connected&username="
       + encodeURIComponent(account.username) + "&saved=yes");
   } catch (e) {
-    return res.redirect("https://calvone.vercel.app/?" + "insta" + "gram=failed&error="
+    return res.redirect("https://calvone.vercel.app/?" + ig + "=failed&error="
       + encodeURIComponent(String(e.message || e).slice(0, 120)));
   }
 };
